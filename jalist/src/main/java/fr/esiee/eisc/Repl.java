@@ -1,5 +1,8 @@
 package fr.esiee.eisc;
 
+import fr.esiee.eisc.data.IntValue;
+import fr.esiee.eisc.data.StringValue;
+import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
 import fr.esiee.eisc.metacommand.Metacommand;
 import fr.esiee.eisc.metacommand.Quit;
@@ -13,6 +16,9 @@ public class Repl {
     private String input;
     private Scanner scanner;
     private final Map<String, Metacommand> metacommand = new HashMap<>();
+    private Map<String, Value> variable = new HashMap<>();
+
+
 
 
 
@@ -20,6 +26,8 @@ public class Repl {
     public Repl() {
             metacommand.put("/quit", new Quit(this));
             metacommand.put("/help", new Help(metacommand));
+
+
     }
 
     public void start(){
@@ -76,6 +84,39 @@ public class Repl {
     public void end(){
         scanner.close();
         shell_status = false;
+
+    }
+
+    public void setVariable(String name, Value value) {
+        if (variable.containsKey(name)) {
+            Value oldValue = variable.get(name);
+            if (oldValue.getClass() != value.getClass()) {
+                throw new IllegalArgumentException("Variable type mismatch");
+            }
+        }
+        variable.put(name, value);
+    }
+
+    public Value getVariable(String name){
+        if(name.isBlank()){
+            throw new IllegalArgumentException("name error");
+        }
+        if(variable.containsKey(name)){
+            return variable.get(name);
+        } else{
+            throw new IllegalArgumentException("unknown variable");
+        }
+
+    }
+    public void removeVariable(String name){
+        if(name.isBlank()){
+            throw new IllegalArgumentException("name error");
+        }
+        if(variable.containsKey(name)){
+            variable.remove(name);
+        } else{
+            throw new IllegalArgumentException("unknown variable");
+        }
 
     }
 
