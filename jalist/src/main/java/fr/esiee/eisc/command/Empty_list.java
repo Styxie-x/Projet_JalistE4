@@ -1,17 +1,21 @@
 package fr.esiee.eisc.command;
 import fr.esiee.eisc.command.Command;
 import fr.esiee.eisc.data.ListValue;
+import fr.esiee.eisc.data.Value;
+
+import java.util.List;
+import java.util.Map;
 
 public class Empty_list implements Command {
 
 
     @Override
-    public void execute(String arg) {
-        ListValue List = new ListValue(null);
-
+    public Value execute(String arg, Map<String, Value> value) {
+        if (arg != null && !arg.isBlank()) {
+            throw new IllegalArgumentException("empty_list takes no argument");
+        }
+        return new ListValue(List.of());
     }
-
-
 
     @Override
     public void getDetailedHelp() {
