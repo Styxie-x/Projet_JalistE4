@@ -2,12 +2,19 @@ package fr.esiee.eisc;
 
 import fr.esiee.eisc.command.Append;
 import fr.esiee.eisc.command.Command;
+import fr.esiee.eisc.command.Concat;
 import fr.esiee.eisc.command.Empty_list;
+import fr.esiee.eisc.command.Find;
+import fr.esiee.eisc.command.Intersect;
+import fr.esiee.eisc.command.Lcp;
 import fr.esiee.eisc.command.Len;
+import fr.esiee.eisc.command.Repeat;
 import fr.esiee.eisc.command.Rotate;
+import fr.esiee.eisc.command.Shuffle;
 import fr.esiee.eisc.command.Sort;
 import fr.esiee.eisc.command.Sub;
 import fr.esiee.eisc.command.Swap;
+import fr.esiee.eisc.command.Uniq;
 import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
 import fr.esiee.eisc.metacommand.Load;
@@ -42,10 +49,17 @@ public class Repl {
         command.put("empty_list", new Empty_list());
         command.put("len", new Len());
         command.put("append", new Append());
+        command.put("concat", new Concat());
         command.put("sort", new Sort());
+        command.put("shuffle", new Shuffle());
+        command.put("repeat", new Repeat());
         command.put("swap", new Swap());
         command.put("sub", new Sub());
         command.put("rotate", new Rotate());
+        command.put("find", new Find());
+        command.put("uniq", new Uniq());
+        command.put("lcp", new Lcp());
+        command.put("intersect", new Intersect());
     }
 
     public void start(){
