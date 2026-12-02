@@ -70,68 +70,66 @@ public class Repl {
         }
     }
 
+
     public void evaluate(String input) {
-        if(input.trim().isEmpty()){
+        input = input.trim();
+
+        if (input.isEmpty()) {
             return;
         }
 
-        if(input.trim().startsWith("/")) // meta command
-        {
-            String[] parts = input.trim().split("\\s+", 2);
-
+        // 1. META-COMMANDS
+        if (input.startsWith("/")) {
+            String[] parts = input.split("\\s+", 2);
             Metacommand mc = metacommand.get(parts[0]);
-            if((parts.length == 1)){
-                if (mc != null) {
-                    mc.execute(null);
-                }
-            } else {
-                if (mc != null) {
-                    mc.execute(parts[1]);
-                }
-            }
-        } else if (input.startsWith("$") && input.contains("=")) {
-            String[] parts = input.trim().split("\\s+", 3);
-            if(parts.length == 3){
-                Command cmd = command.get(parts[2]);
-                if (cmd != null && !parts[2].isBlank()) {
-
-                    if (parts[0].contains("$")) {
-                        Value result = cmd.execute(null, variable);
-                        String var = parts[0];
-                        setVariable(var, result);
-                        System.out.println(var + " = " + getVariable(var));
-                    }
-                } else{
-                    System.out.println("Error : unknown command");
-                }
-            }else{
-                System.out.println("Error: Invalid assignment\n");
-            }
-        } else{ // command
-            String[] parts = input.trim().split("\\s+", 2);
-            Command cmd = command.get(parts[0]);
-
-            if (cmd == null) {
-                System.out.println("Error: Unknown command");
+            if (mc == null) {
+                System.out.println("Error: Unknown metacommand");
                 return;
             }
+            String arguments = parts.length == 2 ? parts[1] : null;
+            mc.execute(arguments);
+            return;
+        }
 
-            if ((parts.length == 1)) {
-                Value result = cmd.execute(null, variable);
-                String var = tmp + temporaryVariableCounter;
-                temporaryVariableCounter = temporaryVariableCounter + 1;
-                setVariable(var, result);
-                System.out.println(var + " = " + getVariable(var));
-            } else if (parts.length == 2) {
-                String var = parts[1];
-                Value result =cmd.execute(var, variable);
-                setVariable(parts[1], result);
-                System.out.println(var + " = " + getVariable(var));
-            } else {
-                System.out.println("Error : unknown command");
+        // 2. ASSIGNMENT
+        String targetVariable = null;
+        String commandExpression = input;
+        if (input.contains("=")) {
+            String[] assignment = input.split("=", 2);
+            targetVariable = assignment[0].trim();
+            commandExpression = assignment[1].trim();
+            if (!targetVariable.startsWith("$") || targetVariable.length() == 1 || commandExpression.isEmpty()) {
+                System.out.println("Error: Invalid assignment");
+                return;
             }
         }
+
+        // 3. COMMAND NAME AND ARGUMENTS
+        String[] parts = commandExpression.split("\\s+", 2);
+        String commandName = parts[0];
+        String arguments = parts.length == 2 ? parts[1] : null;
+
+        // 4. FIND COMMAND
+        Command cmd = command.get(commandName);
+        if (cmd == null) {
+            System.out.println("Error: Unknown command");
+            return;
+        }
+
+        // 5. EXECUTE COMMAND AND STORE RESULT
+        try {
+            Value result = cmd.execute(arguments, variable);
+            if (targetVariable == null) {
+                targetVariable = tmp + temporaryVariableCounter;
+                temporaryVariableCounter++;
+            }
+            setVariable(targetVariable, result);
+            System.out.println(targetVariable + " = " + getVariable(targetVariable));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
+
 
 
 
