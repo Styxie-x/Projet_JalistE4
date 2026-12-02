@@ -6,6 +6,7 @@ import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
 import fr.esiee.eisc.metacommand.Metacommand;
 import fr.esiee.eisc.metacommand.Quit;
+import fr.esiee.eisc.metacommand.Vars;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,15 +20,14 @@ public class Repl {
     private final Map<String, Value> variable = new HashMap<>();
     private final Map<String, Command> command = new HashMap<>();
     private int temporaryVariableCounter = 0;
-    private String tmp = "$tmp";
-
-
+    private final static String tmp = "$tmp";
 
 
 
     public Repl() {
             metacommand.put("/quit", new Quit(this));
             metacommand.put("/help", new Help(metacommand,command));
+            metacommand.put("/vars", new Vars(variable));
 
 
 
