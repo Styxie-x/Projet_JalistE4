@@ -5,11 +5,12 @@ import fr.esiee.eisc.command.Command;
 import fr.esiee.eisc.command.Empty_list;
 import fr.esiee.eisc.command.Len;
 import fr.esiee.eisc.command.Rotate;
+import fr.esiee.eisc.command.Sort;
 import fr.esiee.eisc.command.Sub;
 import fr.esiee.eisc.command.Swap;
-import fr.esiee.eisc.command.Sort;
 import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
+import fr.esiee.eisc.metacommand.Load;
 import fr.esiee.eisc.metacommand.Metacommand;
 import fr.esiee.eisc.metacommand.Quit;
 import fr.esiee.eisc.metacommand.Save;
@@ -32,23 +33,19 @@ public class Repl {
 
 
     public Repl() {
-            metacommand.put("/quit", new Quit(this));
-            metacommand.put("/help", new Help(metacommand,command));
-            metacommand.put("/vars", new Vars(variable));
-            metacommand.put("/save", new Save(variable));
+        metacommand.put("/quit", new Quit(this));
+        metacommand.put("/help", new Help(metacommand, command));
+        metacommand.put("/vars", new Vars(variable));
+        metacommand.put("/save", new Save(variable));
+        metacommand.put("/load", new Load(variable));
 
-
-
-
-            command.put("empty_list", new Empty_list());
-            command.put("len", new Len());
-            command.put("append", new Append());
-            command.put("sort", new Sort());
-            command.put("swap", new Swap());
-            command.put("sub", new Sub());
-            command.put("rotate", new Rotate());
-
-
+        command.put("empty_list", new Empty_list());
+        command.put("len", new Len());
+        command.put("append", new Append());
+        command.put("sort", new Sort());
+        command.put("swap", new Swap());
+        command.put("sub", new Sub());
+        command.put("rotate", new Rotate());
     }
 
     public void start(){
@@ -111,7 +108,8 @@ public class Repl {
             String[] assignment = input.split("=", 2);
             targetVariable = assignment[0].trim();
             commandExpression = assignment[1].trim();
-            if (!targetVariable.startsWith("$") || targetVariable.length() == 1 || commandExpression.isEmpty()) {
+            if (!targetVariable.startsWith("$") || targetVariable.length() == 1
+                    || targetVariable.chars().anyMatch(Character::isWhitespace) || commandExpression.isEmpty()) {
                 System.out.println("Error: Invalid assignment");
                 return;
             }
@@ -133,8 +131,10 @@ public class Repl {
         try {
             Value result = cmd.execute(arguments, variable);
             if (targetVariable == null) {
-                targetVariable = tmp + temporaryVariableCounter;
-                temporaryVariableCounter++;
+                do {
+                    targetVariable = tmp + temporaryVariableCounter;
+                    temporaryVariableCounter++;
+                } while (variable.containsKey(targetVariable));
             }
             setVariable(targetVariable, result);
             System.out.println(targetVariable + " = " + getVariable(targetVariable));

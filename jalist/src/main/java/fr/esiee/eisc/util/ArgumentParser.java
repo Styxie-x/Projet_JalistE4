@@ -49,6 +49,9 @@ public final class ArgumentParser {
                     i++;
                 }
             }
+            if (i < arg.length() && !Character.isWhitespace(arg.charAt(i))) {
+                throw new IllegalArgumentException("Arguments must be separated by spaces");
+            }
             tokens.add(arg.substring(start, i));
         }
         return tokens;
@@ -121,6 +124,9 @@ public final class ArgumentParser {
             } else {
                 throw new IllegalArgumentException("Invalid list literal");
             }
+        }
+        if (expectElement && !elements.isEmpty()) {
+            throw new IllegalArgumentException("Invalid list literal");
         }
         return new ListValue(elements);
     }
