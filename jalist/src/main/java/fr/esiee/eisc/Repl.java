@@ -4,6 +4,7 @@ import fr.esiee.eisc.command.Append;
 import fr.esiee.eisc.command.Command;
 import fr.esiee.eisc.command.Empty_list;
 import fr.esiee.eisc.command.Len;
+import fr.esiee.eisc.command.Rotate;
 import fr.esiee.eisc.command.Sub;
 import fr.esiee.eisc.command.Swap;
 import fr.esiee.eisc.command.Sort;
@@ -45,6 +46,7 @@ public class Repl {
             command.put("sort", new Sort());
             command.put("swap", new Swap());
             command.put("sub", new Sub());
+            command.put("rotate", new Rotate());
 
 
     }
