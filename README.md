@@ -38,11 +38,12 @@ Projet_JalistE4
         │           └── eisc
         │               ├── command
         │               ├── data
-        │               └── metacommand
+        │               ├── metacommand
+        │               └── util
         └── generated-sources
             └── annotations
 
-21 directories
+22 directories
 ```
 <!-- Tree End -->
 

@@ -1,7 +1,9 @@
 package fr.esiee.eisc;
 
+import fr.esiee.eisc.command.Append;
 import fr.esiee.eisc.command.Command;
 import fr.esiee.eisc.command.Empty_list;
+import fr.esiee.eisc.command.Len;
 import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
 import fr.esiee.eisc.metacommand.Metacommand;
@@ -33,6 +35,8 @@ public class Repl {
 
 
             command.put("empty_list", new Empty_list());
+            command.put("len", new Len());
+            command.put("append", new Append());
 
 
     }
@@ -91,7 +95,9 @@ public class Repl {
         // 2. ASSIGNMENT
         String targetVariable = null;
         String commandExpression = input;
-        if (input.contains("=")) {
+        int equals = input.indexOf('=');
+        int quote = input.indexOf('"');
+        if (equals >= 0 && (quote < 0 || equals < quote)) {
             String[] assignment = input.split("=", 2);
             targetVariable = assignment[0].trim();
             commandExpression = assignment[1].trim();
