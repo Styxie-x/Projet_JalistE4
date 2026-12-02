@@ -11,6 +11,7 @@ import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
 import fr.esiee.eisc.metacommand.Metacommand;
 import fr.esiee.eisc.metacommand.Quit;
+import fr.esiee.eisc.metacommand.Save;
 import fr.esiee.eisc.metacommand.Vars;
 
 import java.util.HashMap;
@@ -33,6 +34,7 @@ public class Repl {
             metacommand.put("/quit", new Quit(this));
             metacommand.put("/help", new Help(metacommand,command));
             metacommand.put("/vars", new Vars(variable));
+            metacommand.put("/save", new Save(variable));
 
 
 
