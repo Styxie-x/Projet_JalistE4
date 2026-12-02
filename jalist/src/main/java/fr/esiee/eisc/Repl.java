@@ -2,8 +2,6 @@ package fr.esiee.eisc;
 
 import fr.esiee.eisc.command.Command;
 import fr.esiee.eisc.command.Empty_list;
-import fr.esiee.eisc.data.IntValue;
-import fr.esiee.eisc.data.StringValue;
 import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
 import fr.esiee.eisc.metacommand.Metacommand;
@@ -29,7 +27,7 @@ public class Repl {
 
     public Repl() {
             metacommand.put("/quit", new Quit(this));
-            metacommand.put("/help", new Help(metacommand));
+            metacommand.put("/help", new Help(metacommand,command));
 
 
 
@@ -54,7 +52,6 @@ public class Repl {
         while(shell_status){
             if (read()) {
                 evaluate(input);
-                print();
             }
         }
     }
