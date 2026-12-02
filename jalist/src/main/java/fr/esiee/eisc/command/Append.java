@@ -15,20 +15,31 @@ public class Append implements Command {
     public Value execute(String arg, Map<String, Value> variables) {
         List<Value> args = ArgumentParser.parse(arg, variables);
         if (args.isEmpty()) {
-            throw new IllegalArgumentException("append needs a list as first argument");
+            throw new IllegalArgumentException("append needs a list or a string as first argument");
         }
-        if (!(args.get(0) instanceof ListValue first)) {
-            throw new IllegalArgumentException("append: first argument must be a list");
-        }
-        // nouvelle liste : on ne modifie jamais l'ancienne (immutabilité)
-        List<String> result = new ArrayList<>(first.getVal());
-        for (int i = 1; i < args.size(); i++) {
-            if (!(args.get(i) instanceof StringValue str)) {
-                throw new IllegalArgumentException("append: argument " + (i + 1) + " must be a string");
+        Value first = args.get(0);
+        if (first instanceof StringValue str) {
+            StringBuilder result = new StringBuilder(str.getVal());
+            for (int i = 1; i < args.size(); i++) {
+                result.append(stringArgument(args.get(i), i + 1));
             }
-            result.add(str.getVal());
+            return new StringValue(result.toString());
         }
-        return new ListValue(result);
+        if (first instanceof ListValue list) {
+            List<String> result = new ArrayList<>(list.getVal());
+            for (int i = 1; i < args.size(); i++) {
+                result.add(stringArgument(args.get(i), i + 1));
+            }
+            return new ListValue(result);
+        }
+        throw new IllegalArgumentException("append expects a list or string as its first argument");
+    }
+
+    private String stringArgument(Value val, int position) {
+        if (val instanceof StringValue str) {
+            return str.getVal();
+        }
+        throw new IllegalArgumentException("append: argument " + position + " must be a string");
     }
 
     @Override
@@ -37,11 +48,12 @@ public class Append implements Command {
         System.out.println(
                 "    Usage:\n" +
                 "        append [\"a\"] \"b\" \"c\": returns [\"a\", \"b\", \"c\"]\n" +
+                "        append \"a\" \"bc\": returns \"abc\"\n" +
                 "        $a = append $a \"x\": new list = $a followed by \"x\"\n");
     }
 
     @Override
     public void getShortHelp() {
-        System.out.println("append returns a new list: the given list followed by extra strings");
+        System.out.println("append adds strings to a list or string");
     }
 }

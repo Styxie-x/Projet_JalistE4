@@ -22,7 +22,7 @@ public class Len implements Command {
             return new IntValue(list.getVal().size());
         }
         if (v instanceof StringValue str) {
-            return new IntValue(str.getVal().length());
+            return new IntValue(str.getVal().codePointCount(0, str.getVal().length()));
         }
         throw new IllegalArgumentException("len expects a list or a string");
     }

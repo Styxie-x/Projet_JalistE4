@@ -31,6 +31,13 @@ final class Sequence {
         throw new IllegalArgumentException("Expected a list or a string");
     }
 
+    static List<String> elements(Value val, Value first) {
+        if (val.getClass() != first.getClass()) {
+            throw new IllegalArgumentException("Expected arguments of the same type");
+        }
+        return elements(val);
+    }
+
     static Value result(Value first, List<String> elements) {
         if (first instanceof StringValue) {
             return new StringValue(String.join("", elements));
