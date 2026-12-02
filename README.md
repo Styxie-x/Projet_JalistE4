@@ -1,52 +1,56 @@
-Jalist is an REPL app programmed in java. it allows to handle and modify strings of characters.
-Java project type : Maven
+# JaList
 
+JaList est un REPL Java pour manipuler des listes de chaînes et des chaînes.
+Une commande seule range son résultat dans une variable temporaire. Une
+affectation permet de choisir le nom de la variable.
 
-# REPL : REPL stands for Read-Eval-Print Loop
+## Compiler et lancer
 
-The Core Cycle
-The name comes from the three primary functions that implement the loop:
+Avec le JDK 27 et Maven, depuis la racine du dépôt :
 
-Read: Accepts an expression from the user and parses it into a data structure in memory. 
-Eval: Evaluates the internal data structure to determine its meaning and result.
-Print: Outputs the result yielded by eval to the user, often in a textual format that can be copied and pasted back into the REPL
-
-Loop : do it in loop.
-
-
-My readme test
-
-
-# Tree
-<!-- Tree Start -->
-```bash
-Projet_JalistE4
-└── jalist
-    ├── src
-    │   ├── main
-    │   │   ├── java
-    │   │   │   └── fr
-    │   │   │       └── esiee
-    │   │   │           └── eisc
-    │   │   └── resources
-    │   └── test
-    │       └── java
-    └── target
-        ├── classes
-        │   └── fr
-        │       └── esiee
-        │           └── eisc
-        │               ├── command
-        │               ├── data
-        │               ├── metacommand
-        │               └── util
-        └── generated-sources
-            └── annotations
-
-22 directories
+```sh
+cd jalist
+mvn package
+java -jar target/jalist.jar
 ```
-<!-- Tree End -->
 
+On peut aussi exécuter un script avec `java -jar target/jalist.jar < test.script`.
 
-My readme test
+## Exemple
 
+```text
+$a = append [] "b" "a" "x y"
+$b = sort $a
+len $b
+/vars
+/save variables.txt
+/load variables.txt
+/quit
+```
+
+`$a` garde son ordre initial. `$b` contient les mêmes éléments triés.
+Les listes s'écrivent entre crochets, les chaînes entre guillemets, les
+entiers en décimal et les noms de variables commencent par `$`.
+
+## Commandes
+
+| Commande | Effet |
+| --- | --- |
+| `empty_list` | Crée une liste vide. |
+| `len` | Renvoie la longueur. |
+| `append`, `concat` | Ajoutent ou concatènent des valeurs. `concat` seul renvoie une liste vide. |
+| `sort`, `shuffle` | Trient ou mélangent les éléments. |
+| `repeat`, `rotate` | Répètent une valeur ou la décalent vers la gauche. Une rotation négative décale vers la droite. |
+| `swap`, `sub` | Échangent deux positions ou extraient un intervalle. Les indices commencent à 0 et la borne de fin de `sub` est exclue. |
+| `find` | Renvoie le premier indice trouvé ou -1. |
+| `uniq` | Garde la première occurrence de chaque élément. |
+| `lcp` | Renvoie la longueur du plus long préfixe commun. |
+| `intersect` | Garde les éléments du premier argument présents dans tous les autres, dans leur ordre initial. |
+
+Les commandes de transformation acceptent des listes et des chaînes.
+Pour les chaînes, les indices et les longueurs comptent les points de code Unicode.
+
+`/help` liste les commandes et `/help <commande>` explique leur syntaxe.
+`/vars` affiche les variables. `/save <fichier>` écrit la table et
+`/load <fichier>` la remplace par celle du fichier après lecture.
+`/quit` termine la session.
