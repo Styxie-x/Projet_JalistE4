@@ -5,6 +5,7 @@ import fr.esiee.eisc.command.Command;
 import fr.esiee.eisc.command.Empty_list;
 import fr.esiee.eisc.command.Len;
 import fr.esiee.eisc.command.Sub;
+import fr.esiee.eisc.command.Swap;
 import fr.esiee.eisc.data.Value;
 import fr.esiee.eisc.metacommand.Help;
 import fr.esiee.eisc.metacommand.Metacommand;
@@ -38,6 +39,7 @@ public class Repl {
             command.put("empty_list", new Empty_list());
             command.put("len", new Len());
             command.put("append", new Append());
+            command.put("swap", new Swap());
             command.put("sub", new Sub());
 
 
