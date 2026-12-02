@@ -13,7 +13,6 @@ public class Vars implements Metacommand {
         if (values == null) {
             throw new IllegalArgumentException("Variable map cannot be null");
         }
-
         map_value = values;
     }
 
